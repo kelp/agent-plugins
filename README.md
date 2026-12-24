@@ -13,9 +13,6 @@ Claude Code plugins by kelp:
   retrieval for a personal knowledge base
 - **fleet-efficiency** -- subagent delegation rules, token
   rules for fan-out, and a two-lead operating procedure
-- **next-issue** -- lands one GitHub sub-issue as one
-  PR, or one parent issue's remaining sub-issues as a
-  stack
 
 ## Install
 
@@ -253,37 +250,6 @@ skill text if yours differs. `fleet-lead` expects the
 project to define its ledger, unit definition, worktree
 root, caps, gates, and pipelines.
 
-### next-issue
-
-Land one GitHub child issue as one pull request. The
-plugin is the operating procedure: choose the next child
-issue, write a plan, review it to consensus, implement with red-green
-TDD, open a draft pull request, and drain review
-comments until CI is green. A project supplies eight
-binding values in its own CLAUDE.md.
-
-```bash
-/plugin install next-issue@agent-plugins
-```
-
-Run `/next-issue-init` to append the binding template,
-fill in the values, then `/next-issue` (or
-`/next-issue <issue-number>`). Previously `next-todo`.
-`/next-parent` runs `/next-issue` once per remaining
-open sub-issue of one parent issue.
-
-**Commands:**
-- `/next-issue [issue-number]` -- land one GitHub
-  sub-issue as one PR
-- `/next-parent [parent]` -- land one parent issue's
-  remaining sub-issues, one `/next-issue` run each
-- `/next-issue-init` -- inject the binding template into
-  CLAUDE.md
-
-Plan and patch review use three axes (Grok, Astra, Opus
-5) unless the binding names replacements. A
-non-behavior exception uses Astra only.
-
 ## Composition
 
 CLAUDE.md connects these plugins:
@@ -295,8 +261,6 @@ CLAUDE.md connects these plugins:
    and `grok` CLIs on PATH through a warm process pool
 5. `knowledge-forge` reads the `knowledge-base:` path
    from the active project CLAUDE.md
-6. `next-issue` reads the Next issue binding (backlog,
-   plan, spec, gates, CI, review axes, rules)
 
 ## License
 

@@ -162,8 +162,7 @@ in its own `CLAUDE.md` or process doc:
 6. **Pipelines** — what each phase dispatches to, for example
    the `tdd-pipeline` plugin or a project workflow.
 7. **Claims** — optional. A command that takes one issue number,
-   takes a lock other hosts see, and prints the worktree. The
-   same value as item 8 of the `next-issue` binding. Its
+   takes a lock other hosts see, and prints the worktree. Its
    protocol owns lease, renewal, break, release, and cleanup.
 
 Read those before claiming anything. Where this skill conflicts
