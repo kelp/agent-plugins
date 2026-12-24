@@ -27,10 +27,6 @@ A Claude Code plugin marketplace containing these plugins:
   procedure: context-handoff, prompt-cache, and
   model-tier rules for fanning out many subagents, plus
   the two-lead operating procedure above the fan-out
-- **next-issue** -- land one GitHub sub-issue as one
-  PR; `/next-parent` runs it once per remaining
-  sub-issue of one parent issue; bindings live in
-  CLAUDE.md
 
 Users install via `/plugin marketplace add kelp/agent-plugins`,
 then `/plugin install <name>@agent-plugins`.
@@ -82,11 +78,6 @@ plugins/
     skills/                        # fleet-efficiency (fan-out
                                    #   rules), fleet-lead (two-lead
                                    #   procedure); both auto-discovered
-  next-issue/
-    .claude-plugin/plugin.json     # manifest (version here)
-    skills/                        # next-issue, next-parent,
-                                   #   next-issue-init
-    docs/                          # CLAUDE.md binding fragment
 ```
 
 ## Key Conventions
@@ -146,8 +137,8 @@ Each of these caused a real bug; none is guessable:
 
 CLAUDE.md is the integration point between plugins.
 Language plugins (zig-claude-kit) append corrections.
-Process plugins (tdd-pipeline, next-issue) read test
-commands, file patterns, and bindings.
+Process plugins (tdd-pipeline) read test commands and
+file patterns.
 
 `pair` locates the cross-review harness broker at
 runtime (sibling plugin, cache, or
